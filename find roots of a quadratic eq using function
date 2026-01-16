@@ -1,0 +1,45 @@
+#include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
+void find_roots(int a,int b,int c)
+{
+    int d;
+    double sqrtval;
+    if(a==0) 
+    {
+        printf("Invalid");
+        return;
+    }
+    d = (b*b)-(4*a*c);
+    sqrtval=sqrt(abs(d));
+    if (d>0) 
+    {
+        printf("Roots are real and different \n");
+        printf("%f\n %f", (double)(-b +sqrtval)/(2*a),
+               (double)(-b -sqrtval)/(2 * a));
+    }
+    else if(d==0)
+    {
+        printf("Roots are real and same \n");
+        printf("%f",-(double)b/(2*a));
+    }
+    else
+    {
+        printf("Roots are complex \n");
+        printf("%f + i%f\n %f - i%f",
+               -(double)b/(2 * a),
+               sqrtval/(2*a),-(double)b/(2 * a),
+               sqrtval/(2*a));
+    }
+}
+int main()
+{
+    int a=printf("Enter a value:");
+    scanf("%d",&a);
+    int b=printf("Enter a value:");
+    scanf("%d",&b);
+    int c=printf("Enter a value:");
+    scanf("%d",&c);
+    find_roots(a,b,c);
+    return 0;
+}
